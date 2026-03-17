@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Хаан-Дыт • Бронирование юрт</title>
+    <!-- Подключаем Telegram Web App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Дополнительная гарантия цвета фона */
+        body {
+            background-color: #88876d !important;
+        }
+        .container {
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Этнический орнамент сверху -->
+    <div class="pattern-top" aria-hidden="true">ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ</div>
+
+    <div class="container">
+        <header>
+            <h1>Хаан-Дыт</h1>
+            <p class="subtitle">Традиционные тувинские юрты</p>
+        </header>
+
+        <!-- Выбор юрты -->
+        <section class="section">
+            <h2>Выберите юрту</h2>
+            <div class="yurts-grid" id="yurtsContainer">
+                <!-- Юрты будут отрисованы скриптом -->
+            </div>
+        </section>
+
+        <!-- Календарь -->
+        <section class="section">
+            <h2>Выберите даты</h2>
+            <div class="calendar-legend">
+                <span class="legend-item"><span class="legend-color free"></span> Свободно</span>
+                <span class="legend-item"><span class="legend-color booked"></span> Занято</span>
+                <span class="legend-item"><span class="legend-color selected"></span> Выбрано</span>
+            </div>
+            <div class="calendar-header">
+                <button class="calendar-nav" id="prevMonthBtn" aria-label="Предыдущий месяц">←</button>
+                <span id="currentMonthDisplay">Март 2026</span>
+                <button class="calendar-nav" id="nextMonthBtn" aria-label="Следующий месяц">→</button>
+            </div>
+            <div class="calendar-weekdays">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Ячейки календаря -->
+            </div>
+        </section>
+
+        <!-- Дополнительные услуги -->
+        <section class="section">
+            <h2>Дополнительные услуги</h2>
+            <div class="services-list" id="servicesContainer">
+                <!-- Услуги будут отрисованы скриптом -->
+            </div>
+        </section>
+
+        <!-- Корзина с итоговой стоимостьом -->
+        <div class="cart-container" id="cartContainer">
+            <div class="cart-header">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-title">Ваш заказ</span>
+                <span class="cart-badge" id="cartItemsCount">0</span>
+            </div>
+            <div class="cart-content" id="cartContent">
+                <div class="cart-empty" id="cartEmptyMessage">
+                    <span class="cart-empty-icon">🏕️</span>
+                    <p>Выберите юрту и даты</p>
+                </div>
+                <div class="cart-items" id="cartItems"></div>
+                <div class="cart-total">
+                    <span class="cart-total-label">Итого:</span>
+                    <span class="cart-total-price" id="cartTotalPrice">0 ₽</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка для админ-панели (будет показана скриптом) -->
+        <div class="admin-button-container" id="adminButtonContainer" style="display: none;">
+            <button class="admin-toggle-btn" id="toggleAdminPanel">👑 Админ-панель</button>
+        </div>
+
+        <!-- Основные кнопки -->
+        <div class="actions">
+            <button class="btn btn-primary" id="bookButton" disabled>Забронировать</button>
+            <button class="btn btn-secondary" id="resetButton">Сбросить все</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно Админ-панели (скрыто по умолчанию) -->
+    <div class="modal-overlay" id="adminModalOverlay">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h3>Админ-панель</h3>
+                <button class="modal-close" id="closeAdminModal">&times;</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="stats">Статистика</button>
+                <button class="tab-btn" data-tab="bookings">Бронирования</button>
+                <button class="tab-btn" data-tab="yurts">Юрты</button>
+                <button class="tab-btn" data-tab="prices">Цены</button>
+            </div>
+            <div class="tab-content active" id="statsTab">
+                <!-- Статистика будет вставлена скриптом -->
+                <p>Загрузка...</p>
+            </div>
+            <div class="tab-content" id="bookingsTab">
+                <!-- Таблица бронирований -->
+                <p>Загрузка...</p>
+            </div>
+            <div class="tab-content" id="yurtsTab">
+                <!-- Информация о юртах -->
+                <p>Загрузка...</p>
+            </div>
+            <div class="tab-content" id="pricesTab">
+                <!-- Информация о ценах -->
+                <p>Загрузка...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Этнический орнамент снизу -->
+    <div class="pattern-bottom" aria-hidden="true">ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ ⵣ</div>
+
+    <!-- Подключаем наш скрипт -->
+    <script src="js/script.js"></script>
+</body>
+</html>
